@@ -100,9 +100,9 @@ function translateToEnglish(text) {
         return "unknown";
       }
     }
-    resultWords.push(letters.join(''));
+    resultWords.push(letters.join(""));
   }
-  return resultWords.join(' ');
+  return resultWords.join(" ");
 }
 
 export default translate;
