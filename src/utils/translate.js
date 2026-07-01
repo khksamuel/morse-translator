@@ -1,4 +1,5 @@
 function translate(mode, text) {
+  if (text === "") return "";
   if (mode === "english") return translateToMorse(text);
   if (mode === "morse") return translateToEnglish(text);
   return "unknown";
@@ -33,14 +34,12 @@ function translateToMorse(text) {
     Y: "-.--",
     Z: "--..",
   };
-  //   split by space
+  // split by space
   const words = text.toUpperCase().split(" ");
   for (let i = 0; i < words.length; i++) {
     const letters = words[i].split("");
     for (let j = 0; j < letters.length; j++) {
-      if (E2MDict[letters[j]]) {
-        letters[j] = E2MDict[letters[j]];
-      }
+      if (E2MDict[letters[j]]) letters[j] = E2MDict[letters[j]];
     }
     words[i] = letters.join(" ");
   }
@@ -77,9 +76,7 @@ function translateToEnglish(text) {
   };
   const words = text.split(" ");
   for (let i = 0; i < words.length; i++) {
-    if (M2EDict[words[i]]) {
-      words[i] = M2EDict[words[i]];
-    }
+    if (M2EDict[words[i]]) words[i] = M2EDict[words[i]];
   }
   return words.join("");
 }
