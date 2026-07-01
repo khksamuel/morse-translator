@@ -14,6 +14,31 @@ describe("translate", () => {
     expect(translate("morse", "... --- ...")).toBe("SOS");
   });
 
+  test("translates english to morse for multiple words", () => {
+    expect(translate("english", "Hello World")).toBe(
+      ".... . .-.. .-.. ---   .-- --- .-. .-.. -.."
+    );
+  });
+
+  test("translates morse to english for multiple words", () => {
+    expect(translate("morse", ".... . .-.. .-.. ---   .-- --- .-. .-.. -..")).toBe(
+      "HELLO WORLD"
+    );
+  });
+
+  test("returns unknown for unsupported mode", () => {
+    expect(translate("unknown", "abc")).toBe("unknown");
+  });
+
+  test("preserves word separation when translating english to morse", () => {
+    expect(translate("english", "A B")).toBe(".-   -...");
+  });
+
+  test("returns unknown for mixed input when translating", () => {
+    expect(translate("english", "Hello ...")).toBe("unknown");
+    expect(translate("morse", "Hello .... . .-.. .-.. --- ...")).toBe("unknown");
+  });
+
   test("returns unknown for unsupported mode", () => {
     expect(translate("unknown", "abc")).toBe("unknown");
   });

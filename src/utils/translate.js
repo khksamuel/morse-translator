@@ -1,7 +1,16 @@
 function translate(mode, text) {
   if (text === "") return "";
-  if (mode === "english") return translateToMorse(text);
-  if (mode === "morse") return translateToEnglish(text);
+  const englishRegex = /^[A-Za-z\s]+$/;
+  const morseRegex = /^[.\-\s]+$/;
+
+  if (mode === "english") {
+    if (!englishRegex.test(text)) return "unknown";
+    return translateToMorse(text);
+  }
+  if (mode === "morse") {
+    if (!morseRegex.test(text)) return "unknown";
+    return translateToEnglish(text);
+  }
   return "unknown";
 }
 
@@ -74,11 +83,26 @@ function translateToEnglish(text) {
     "-.--": "Y",
     "--..": "Z",
   };
-  const words = text.split(" ");
-  for (let i = 0; i < words.length; i++) {
-    if (M2EDict[words[i]]) words[i] = M2EDict[words[i]];
+  if (!text) return "";
+  // split words by 3 or more spaces
+  const wordParts = text.trim().split(/\s{3,}/);
+  const resultWords = [];
+  for (let i = 0; i < wordParts.length; i++) {
+    const part = wordParts[i].trim();
+    if (!part) continue;
+    const tokens = part.split(/\s+/);
+    const letters = [];
+    for (let j = 0; j < tokens.length; j++) {
+      const tok = tokens[j];
+      if (M2EDict[tok]) {
+        letters.push(M2EDict[tok]);
+      } else {
+        return "unknown";
+      }
+    }
+    resultWords.push(letters.join(''));
   }
-  return words.join("");
+  return resultWords.join(' ');
 }
 
 export default translate;

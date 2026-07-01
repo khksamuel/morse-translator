@@ -9,6 +9,10 @@ describe("detectLanguage", () => {
     expect(detectLanguage("... --- ...")).toBe("morse");
   });
 
+  test("returns unknown for mixed input", () => {
+    expect(detectLanguage("Hello ...")).toBe("unknown");
+  });
+
   test("returns unknown for digits or punctuation", () => {
     expect(detectLanguage("abc123")).toBe("unknown");
     expect(detectLanguage("hello!")).toBe("unknown");
