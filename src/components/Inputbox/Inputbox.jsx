@@ -9,12 +9,11 @@ const Inputbox = () => {
         <h2>Input</h2>
         <textarea
           className={styles.Inputbox}
-          onChange={(e) => {
-            const inputText = e.target.value;
+          onChange={(event) => {
+            const inputText = event.target.value;
             const language = detectLanguage(inputText);
             const translatedText = translate(language, inputText);
             localStorage.setItem("translatedText", translatedText);
-            // notify other components in the same window
             window.dispatchEvent(new Event("translatedTextUpdated"));
           }}
         ></textarea>
