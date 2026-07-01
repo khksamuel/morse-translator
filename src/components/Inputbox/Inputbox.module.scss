@@ -1,3 +1,13 @@
- .textbox {
-    
- }
+.InputboxContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.Inputbox {
+  resize: none;
+  height: 200px;
+  width: 300px;
+}

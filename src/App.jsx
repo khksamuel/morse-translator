@@ -1,16 +1,12 @@
-import './App.css'
-import Inputbox from './components/Inputbox/Inputbox'
-import Outputbox from './components/Outputbox/Outputbox'
+import "./App.css";
+import IoContainer from "./components/IoContainer/IoContainer";
 
 function App() {
-  // two textareas, one for input and one for output
-  // similar to google translate
   return (
     <div className="App">
-      <Inputbox />
-      <Outputbox />
+      <IoContainer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

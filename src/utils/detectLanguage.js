@@ -4,7 +4,7 @@ function detectLanguage(text) {
 
   if (englishRegex.test(text)) return "english";
   if (morseRegex.test(text)) return "morse";
-  
+
   return "unknown";
 }
 
