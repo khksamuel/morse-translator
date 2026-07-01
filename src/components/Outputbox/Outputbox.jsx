@@ -8,10 +8,8 @@ const Outputbox = () => {
 
   useEffect(() => {
     const update = () => setValue(localStorage.getItem("translatedText") || "");
-    window.addEventListener("storage", update); // for other tabs/windows
-    window.addEventListener("translatedTextUpdated", update); // for same-tab updates
+    window.addEventListener("translatedTextUpdated", update);
     return () => {
-      window.removeEventListener("storage", update);
       window.removeEventListener("translatedTextUpdated", update);
     };
   }, []);
