@@ -14,6 +14,14 @@ describe("translate", () => {
     expect(translate("morse", "... --- ...")).toBe("SOS");
   });
 
+  test("returns unknown for invalid english input", () => {
+    expect(translate("english", "Hello 123")).toBe("unknown");
+  });
+
+  test("returns unknown for invalid morse input", () => {
+    expect(translate("morse", "... --- ... -.-.--------------------")).toBe("unknown");
+  });
+
   test("translates english to morse for multiple words", () => {
     expect(translate("english", "Hello World")).toBe(
       ".... . .-.. .-.. ---   .-- --- .-. .-.. -.."
